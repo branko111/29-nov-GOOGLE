@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      gap: 24px;
+    }
+    h1 { margin: 0; }
+  </style>
+</head>
+<body>
+  <h1 id="greeting">Hello</h1>
+
+  <div id="g_id_onload"
+       data-client_id="515083417714-1qpbpktaiqi3v367p7abmg31adrk8il1.apps.googleusercontent.com"
+       data-callback="handleCredentialResponse"
+       data-auto_prompt="false">
+  </div>
+  <div class="g_id_signin"
+       data-type="standard"
+       data-text="signin_with"
+       data-shape="rectangular"
+       data-theme="outline"
+       data-size="large">
+  </div>
+
+  <script>
+    function handleCredentialResponse(response) {
+      const payload = JSON.parse(atob(response.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      document.getElementById('greeting').textContent = 'Hello, ' + payload.name;
+      document.querySelector('.g_id_signin').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
